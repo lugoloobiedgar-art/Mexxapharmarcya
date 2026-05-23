@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mexxa Pharmacy</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f4f8fb;
+      color:#222;
+      line-height:1.6;
+    }
+
+    header{
+      background:#0a7cff;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:40px;
+      margin-bottom:5px;
+    }
+
+    nav{
+      background:#055ec7;
+      padding:15px;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#dbe9ff;
+    }
+
+    .hero{
+      padding:50px 20px;
+      text-align:center;
+      background:white;
+    }
+
+    .hero h2{
+      font-size:35px;
+      margin-bottom:10px;
+      color:#0a7cff;
+    }
+
+    .hero p{
+      font-size:18px;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      padding:30px 0;
+    }
+
+    .info-section{
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      margin-bottom:30px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .info-section h2{
+      color:#0a7cff;
+      margin-bottom:15px;
+    }
+
+    .location-box{
+      background:#f0f6ff;
+      padding:15px;
+      border-left:5px solid #0a7cff;
+      margin-bottom:15px;
+      border-radius:5px;
+    }
+
+    .services{
+      margin-top:15px;
+      font-size:18px;
+      color:#444;
+      line-height:1.8;
+    }
+
+    .search-box{
+      margin-bottom:25px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .search-box input{
+      width:100%;
+      max-width:500px;
+      padding:14px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      font-size:16px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .product-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .product-info{
+      padding:15px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+      color:#0a7cff;
+    }
+
+    .price{
+      color:green;
+      font-size:20px;
+      margin-bottom:10px;
+      font-weight:bold;
+    }
+
+    .stock{
+      display:inline-block;
+      margin-bottom:10px;
+      padding:5px 10px;
+      border-radius:20px;
+      font-size:14px;
+      font-weight:bold;
+      background:#e8fbe8;
+      color:green;
+    }
+
+    .whatsapp-btn{
+      display:inline-block;
+      margin-top:10px;
+      background:#25d366;
+      color:white;
+      text-decoration:none;
+      padding:10px 15px;
+      border-radius:5px;
+      font-weight:bold;
+    }
+
+    .whatsapp-btn:hover{
+      background:#1ebc59;
+    }
+
+    .login-box,
+    .admin-section{
+      background:white;
+      max-width:600px;
+      margin:40px auto;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .login-box h2,
+    .admin-section h2{
+      margin-bottom:20px;
+      color:#0a7cff;
+      text-align:center;
+    }
+
+    .admin-section input,
+    .admin-section textarea,
+    .login-box input{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:5px;
+      font-size:15px;
+    }
+
+    .admin-section button,
+    .login-box button{
+      width:100%;
+      background:#0a7cff;
+      color:white;
+      border:none;
+      padding:14px;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+      margin-top:10px;
+      transition:0.3s;
+    }
+
+    .admin-section button:hover,
+    .login-box button:hover{
+      background:#055ec7;
+    }
+
+    #adminPanel{
+      display:none;
+    }
+
+    footer{
+      background:#0a7cff;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:28px;
+      }
+
+      .hero{
+        padding:30px 15px;
+      }
+
+      .hero h2{
+        font-size:26px;
+      }
+
+      nav a{
+        display:inline-block;
+        margin:8px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mexxa Pharmacy</h1>
+    <p>Your Trusted Health Partner</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#productsSection">Products</a>
+    <a href="#locations">Locations</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>Welcome to Mexxa Pharmacy</h2>
+    <p>Quality Medicines • Healthcare • Wellness</p>
+
+    <a
+      class="whatsapp-btn"
+      href="https://wa.me/256761545095"
+      target="_blank"
+    >
+      Order on WhatsApp
+    </a>
+  </section>
+
+  <div class="container">
+
+    <!-- Locations -->
+    <section class="info-section" id="locations">
+
+      <h2>Our Locations</h2>
+
+      <div class="location-box">
+        <strong>📍 HW Mall Kitintale</strong><br>
+        Opposite UMEME Offices<br><br>
+
+        📞 0761 545 095<br>
+        ☎️ 0779 449 127
+      </div>
+
+      <div class="location-box">
+        <strong>📍 Shell Kitetika</strong><br>
+        Opposite Kumbuzi on Gayaza Road<br><br>
+
+        📞 0766 528 078<br>
+        ☎️ 0779 448 127
+      </div>
+
+      <div class="services">
+        ✅ Free Consultation Services<br><br>
+
+        💊 Healthcare<br>
+        🧴 Bodycare<br>
+        ❤️ Wellness
+      </div>
+
+    </section>
+
+    <!-- Search -->
+    <section id="productsSection">
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search medicines..."
+        >
+      </div>
+
+      <!-- Products -->
+      <div class="products" id="productList"></div>
+
+    </section>
+
+    <!-- Login -->
+    <div class="login-box">
+
+      <h2>Admin Login</h2>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter Admin Password"
+      >
+
+      <button id="loginBtn">
+        Login
+      </button>
+
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-section" id="adminPanel">
+
+      <h2>Add Product</h2>
+
+      <input
+        type="text"
+        id="productName"
+        placeholder="Product Name"
+      >
+
+      <input
+        type="text"
+        id="productPrice"
+        placeholder="Price"
+      >
+
+      <textarea
+        id="productDescription"
+        placeholder="Description"
+      ></textarea>
+
+      <input
+        type="text"
+        id="productCategory"
+        placeholder="Category"
+      >
+
+      <select id="productStock">
+        <option value="In Stock">In Stock</option>
+        <option value="Out of Stock">Out of Stock</option>
+      </select>
+
+      <br><br>
+
+      <input
+        type="file"
+        id="productImage"
+        accept="image/*"
+      >
+
+      <button id="addProductBtn">
+        Add Product
+      </button>
+
+    </div>
+
+  </div>
+
+  <footer id="contact">
+    <p>© 2026 Mexxa Pharmacy. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+
+    // SIMPLE ADMIN PASSWORD
+    // CHANGE THIS
+    const ADMIN_PASSWORD = "Mexxa2026";
+
+    // DEFAULT PRODUCTS
+    let products = JSON.parse(localStorage.getItem("mexxaProducts")) || [
+
+      {
+        name: "Paracetamol",
+        price: "UGX 5,000",
+        description: "Pain relief medicine for fever and headaches.",
+        category: "Painkiller",
+        stock: "In Stock",
+        image: "https://via.placeholder.com/300x220.png?text=Paracetamol"
+      }
+
+    ];
+
+    // RENDER PRODUCTS
+    function renderProducts(filter = "") {
+
+      const productList = document.getElementById("productList");
+
+      productList.innerHTML = "";
+
+      const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(filter.toLowerCase()) ||
+        product.category.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      if(filteredProducts.length === 0){
+
+        productList.innerHTML = `
+          <p>No products found.</p>
+        `;
+
+        return;
+      }
+
+      filteredProducts.forEach(product => {
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = product.price;
+
+        const stock = document.createElement("div");
+        stock.className = "stock";
+        stock.textContent = product.stock;
+
+        if(product.stock === "Out of Stock"){
+          stock.style.background = "#ffe8e8";
+          stock.style.color = "red";
+        }
+
+        const category = document.createElement("p");
+        category.innerHTML = "<strong>Category:</strong> " + product.category;
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+
+        const button = document.createElement("a");
+        button.href = "https://wa.me/256761545095";
+        button.target = "_blank";
+        button.className = "whatsapp-btn";
+        button.textContent = "Order Now";
+
+        info.appendChild(title);
+        info.appendChild(price);
+        info.appendChild(stock);
+        info.appendChild(category);
+        info.appendChild(description);
+        info.appendChild(button);
+
+        card.appendChild(img);
+        card.appendChild(info);
+
+        productList.appendChild(card);
+
+      });
+
+    }
+
+    // SAVE PRODUCTS
+    function saveProducts(){
+      localStorage.setItem(
+        "mexxaProducts",
+        JSON.stringify(products)
+      );
+    }
+
+    // LOGIN
+    document
+      .getElementById("loginBtn")
+      .addEventListener("click", () => {
+
+      const password =
+        document.getElementById("password").value;
+
+      if(password === ADMIN_PASSWORD){
+
+        document.getElementById("adminPanel")
+          .style.display = "block";
+
+        alert("Login Successful");
+
+      }else{
+
+        alert("Wrong Password");
+
+      }
+
+    });
+
+    // ADD PRODUCT
+    document
+      .getElementById("addProductBtn")
+      .addEventListener("click", () => {
+
+      const name =
+        document.getElementById("productName").value.trim();
+
+      const price =
+        document.getElementById("productPrice").value.trim();
+
+      const description =
+        document.getElementById("productDescription").value.trim();
+
+      const category =
+        document.getElementById("productCategory").value.trim();
+
+      const stock =
+        document.getElementById("productStock").value;
+
+      const imageInput =
+        document.getElementById("productImage");
+
+      if(
+        !name ||
+        !price ||
+        !description ||
+        !category ||
+        !imageInput.files[0]
+      ){
+        alert("Please fill all fields");
+        return;
+      }
+
+      const file = imageInput.files[0];
+
+      // IMAGE VALIDATION
+      if(!file.type.startsWith("image/")){
+        alert("Please upload a valid image");
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function(e){
+
+        const newProduct = {
+          name,
+          price,
+          description,
+          category,
+          stock,
+          image: e.target.result
+        };
+
+        products.push(newProduct);
+
+        saveProducts();
+
+        renderProducts();
+
+        // CLEAR FIELDS
+        document.getElementById("productName").value = "";
+        document.getElementById("productPrice").value = "";
+        document.getElementById("productDescription").value = "";
+        document.getElementById("productCategory").value = "";
+        document.getElementById("productImage").value = "";
+
+        alert("Product Added Successfully");
+
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+    // SEARCH
+    document
+      .getElementById("searchInput")
+      .addEventListener("input", (e) => {
+
+      renderProducts(e.target.value);
+
+    });
+
+    // INITIAL LOAD
+    renderProducts();
+
+  </script>
+
+</body>
+</html>
